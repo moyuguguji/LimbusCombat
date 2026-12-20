@@ -1,0 +1,40 @@
+{
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:axes",
+    "#minecraft:hoes",
+    "minecraft:shears",
+    {
+      "id": "#c:tools/sword",
+      "required": false
+    },
+    {
+      "id": "#c:swords",
+      "required": false
+    },
+    {
+      "id": "#c:tools/axe",
+      "required": false
+    },
+    {
+      "id": "#c:axes",
+      "required": false
+    },
+    {
+      "id": "#c:tools/hoe",
+      "required": false
+    },
+    {
+      "id": "#c:hoes",
+      "required": false
+    },
+    {
+      "id": "#c:tools/shear",
+      "required": false
+    },
+    {
+      "id": "#c:tools/shears",
+      "required": false
+    }
+  ]
+}

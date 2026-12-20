@@ -1,0 +1,61 @@
+{
+  "values": [
+    "minecraft:trident",
+    "minecraft:bow",
+    "minecraft:crossbow",
+    "#minecraft:arrows",
+    "#minecraft:pickaxes",
+    {
+      "id": "#minecraft:enchantable/trident",
+      "required": false
+    },
+    {
+      "id": "#minecraft:enchantable/bow",
+      "required": false
+    },
+    {
+      "id": "#minecraft:enchantable/crossbow",
+      "required": false
+    },
+    {
+      "id": "#c:tools/spear",
+      "required": false
+    },
+    {
+      "id": "#c:tools/spears",
+      "required": false
+    },
+    {
+      "id": "#c:tools/bow",
+      "required": false
+    },
+    {
+      "id": "#c:tools/bows",
+      "required": false
+    },
+    {
+      "id": "#c:tools/crossbow",
+      "required": false
+    },
+    {
+      "id": "#c:tools/crossbows",
+      "required": false
+    },
+    {
+      "id": "#c:tools/ranged_weapon",
+      "required": false
+    },
+    {
+      "id": "#c:tools/ranged_weapons",
+      "required": false
+    },
+    {
+      "id": "#c:tools/pickaxe",
+      "required": false
+    },
+    {
+      "id": "#c:pickaxes",
+      "required": false
+    }
+  ]
+}

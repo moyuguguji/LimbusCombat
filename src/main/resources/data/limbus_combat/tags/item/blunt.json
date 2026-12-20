@@ -1,0 +1,26 @@
+{
+  "values": [
+    "minecraft:mace",
+    "#minecraft:shovels",
+    {
+      "id": "#minecraft:enchantable/mace",
+      "required": false
+    },
+    {
+      "id": "#c:tools/mace",
+      "required": false
+    },
+    {
+      "id": "#c:tools/maces",
+      "required": false
+    },
+    {
+      "id": "#c:tools/shovel",
+      "required": false
+    },
+    {
+      "id": "#c:shovels",
+      "required": false
+    }
+  ]
+}

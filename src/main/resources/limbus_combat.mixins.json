@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "top.morenrx.limbuscombat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "top.morenrx.limbuscombat.mixin.LCMixinPlugin",
+  "mixins": [
+    "common.MixinWitherBoss",
+    "common.MixinEnderDragon",
+    "common.lyra.MixinAttachmentEntity",
+    "common.lyra.MixinSummonerWeaponItem",
+    "common.lyra.MixinLyraHelper",
+    "common.damageinfo.MixinDamageInfoCommonEvent"
+  ],
+  "client": [
+    "client.jade.MixinEntityHealthAndArmorProvider",
+    "client.jade.MixinHealthElement",
+    "client.neat.MixinHealthBarRenderer",
+    "client.fieldguide.MixinFieldGuideEntryScreen",
+    "client.enhancedbossbars.MixinNeoForgeBossBarGraphics",
+    "client.enhancedbossbars.MixinBossBarRenderPipeline",
+    "client.enhancedbossbars.MixinBossBarRender",
+    "client.damageinfo.MixinDamageInfoPendingEntry",
+    "client.damageinfo.MixinDamageInfo",
+    "client.damageinfo.MixinDamageInfoClientEvent",
+    "client.emi.MixinEmiSearch",
+    "client.emi.MixinTooltipQuery",
+    "client.catalyst.MixinAstrageldonBossBar"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

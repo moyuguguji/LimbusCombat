@@ -1,0 +1,137 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+dependencies {
+    // Jade, Neat, Field Guide, and Enhanced Boss Bars (Modrinth Maven)
+    implementation "maven.modrinth:jade:15.10.6+neoforge"
+    implementation "maven.modrinth:neat:1.21.1-47-neoforge"
+    implementation "maven.modrinth:field-guide:1.27.1+1.21.1-neoforge"
+    // Client-only mod; compileOnly so dedicated server / gameTestServer doesn't try to load client Screen classes
+    compileOnly "maven.modrinth:enhanced-boss-bars-mod:1.1.3-1.21.1-neoforge"
+
+    // DamageInfo 1.21.1.2 (CurseMaven); compileOnly so dedicated/gameTest server never loads client classes referenced in its SyncHandler
+    compileOnly "curse.maven:damage-info-1649488:9107688"
+
+    // EMI (TerraformersMC Maven); compileOnly so dedicated/gameTest server never requires EMI
+    compileOnly "dev.emi:emi-neoforge:1.1.22+1.21.1"
+
+    // Lyra & Summoner local source jars for soft-compat compilation
+    compileOnly fileTree(dir: '.agents/source', include: '*.jar')
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "TerraformersMC"
+        url = "https://maven.terraformersmc.com/"
+    }
+    maven {
+        name = "ModMaven"
+        url = "https://modmaven.dev"
+    }
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+    maven {
+        name = "CurseForge"
+        url = "https://www.cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+version = mod_version
+group = mod_group_id
+base.archivesName = archives_name + "-${minecraft_version}"
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+
+neoForge {
+    version = project.neo_version
+
+    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+
+    parchment {
+        minecraftVersion = project.minecraft_version
+        mappingsVersion = project.parchment_mappings_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+
+    ideSyncTask(generateModMetadata)
+}
+
+sourceSets.main.resources {
+    srcDir(generateModMetadata)
+    srcDir('src/generated/resources')
+    exclude("src/generated/**/.cache")
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
