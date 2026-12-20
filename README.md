@@ -18,8 +18,9 @@
 .\gradlew.bat build
 ```
 
-### 许可证
-本项目采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议开源，详见 [LICENSE](LICENSE)。
+### 许可证与素材声明
+- **源代码**：本项目原创源代码采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 协议开源，详见 [LICENSE](LICENSE)。
+- **第三方游戏素材声明**：本项目为非商业粉丝向/学习向衍生作品。仓库内 `src/main/resources/assets/limbus_combat/textures/` 下的部分界面与状态效果图标（如 `gui/` 中的 `slash`、`pierce`、`blunt` 图标及 `mob_effect/` 中的相关状态图标）源自游戏《边狱公司》（*Limbus Company*），其版权归 **Project Moon** 所有，**不适用**本项目的 CC BY-NC-SA 4.0 开源协议。如权利方认为存在侵权或需要移除，请联系作者，相关素材将立即删除或替换为原创素材。
 
 ---
 
@@ -37,5 +38,6 @@ A combat overhaul mod for **Minecraft 1.21.1 (NeoForge 21.1.252)** that brings *
 .\gradlew.bat build
 ```
 
-### License
-Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](LICENSE) for details.
+### License & Third-Party Assets Disclaimer
+- **Source Code**: Original source code in this repository is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](LICENSE) for details.
+- **Third-Party Game Assets**: This is a non-commercial fan project. Certain GUI and status effect icon assets under `src/main/resources/assets/limbus_combat/textures/` (including `gui/` icons for `slash`, `pierce`, `blunt`, and related `mob_effect/` icons) originate from *Limbus Company*. All rights to those assets belong to **Project Moon**, and they are **NOT** covered by the CC BY-NC-SA 4.0 license. If the copyright holder requests removal, the assets will be promptly removed or replaced with original artwork.

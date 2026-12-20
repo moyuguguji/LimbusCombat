@@ -24,3 +24,11 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
 Human-readable summary:
 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+---
+Third-Party Assets Exception:
+The CC BY-NC-SA 4.0 license above applies only to the original source code of
+this project. Third-party game assets included under
+src/main/resources/assets/limbus_combat/textures/ (GUI and mob effect icons from
+Limbus Company) remain the property of Project Moon and are NOT relicensed under
+CC BY-NC-SA 4.0. This repository is strictly non-commercial.
